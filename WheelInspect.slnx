@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="WheelInspect.Api/WheelInspect.Api.csproj" />
+  <Project Path="WheelInspect.Application/WheelInspect.Application.csproj" />
+  <Project Path="WheelInspect.Domain/WheelInspect.Domain.csproj" />
+  <Project Path="WheelInspect.Infrastructure/WheelInspect.Infrastructure.csproj" />
+</Solution>

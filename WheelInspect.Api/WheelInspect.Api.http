@@ -1,0 +1,6 @@
+@WheelInspect.Api_HostAddress = http://localhost:5091
+
+GET {{WheelInspect.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
