@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using WheelInspect.Application.Constants;
 using WheelInspect.Application.DTOs.Customers;
 using WheelInspect.Application.Features.Customers.Commands;
 using WheelInspect.Application.Features.Customers.Queries;
@@ -7,6 +9,7 @@ namespace WheelInspect.Api.Controllers;
 
 [ApiController]
 [Route("api/customers")]
+[Authorize(Policy = Permissions.ViewRecords)]
 public sealed class CustomersController : ControllerBase
 {
     private readonly CreateCustomerCommandHandler _createHandler;
@@ -23,6 +26,7 @@ public sealed class CustomersController : ControllerBase
     [HttpPost]
     [ProducesResponseType(typeof(CustomerDto), 201)]
     [ProducesResponseType(typeof(ProblemDetails), 400)]
+    [Authorize(Policy = Permissions.ManageRecords)]
     public async Task<ActionResult<CustomerDto>> Create(
         CreateCustomerRequest request,
         CancellationToken cancellationToken)

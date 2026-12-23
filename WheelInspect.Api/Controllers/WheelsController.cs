@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using WheelInspect.Application.Constants;
 using WheelInspect.Application.DTOs.Wheels;
 using WheelInspect.Application.Features.Wheels.Commands;
 using WheelInspect.Application.Features.Wheels.Queries;
@@ -7,6 +9,7 @@ namespace WheelInspect.Api.Controllers;
 
 [ApiController]
 [Route("api/wheels")]
+[Authorize(Policy = Permissions.ViewRecords)]
 public sealed class WheelsController : ControllerBase
 {
     private readonly CreateWheelCommandHandler _createHandler;
@@ -30,6 +33,7 @@ public sealed class WheelsController : ControllerBase
     [ProducesResponseType(typeof(WheelDto), 201)]
     [ProducesResponseType(typeof(ProblemDetails), 400)]
     [ProducesResponseType(typeof(ProblemDetails), 404)]
+    [Authorize(Policy = Permissions.ManageRecords)]
     public async Task<ActionResult<WheelDto>> Create(
         SaveWheelRequest request,
         CancellationToken cancellationToken)
@@ -46,7 +50,8 @@ public sealed class WheelsController : ControllerBase
     [HttpPut("{id:guid}")]
     [ProducesResponseType(typeof(WheelDto), 200)]
     [ProducesResponseType(typeof(ProblemDetails), 400)]
-    [ProducesResponseType(typeof(ProblemDetails), 404)]
+    [ProducesResponseType(typeof(ProblemDetails), 404)] 
+    [Authorize(Policy = Permissions.ManageRecords)]
     public async Task<ActionResult<WheelDto>> Update(
         Guid id,
         SaveWheelRequest request,

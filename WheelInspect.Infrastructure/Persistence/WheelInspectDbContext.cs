@@ -3,7 +3,13 @@ using WheelInspect.Domain.Entities;
 using WheelInspect.Application.Interfaces;
 namespace WheelInspect.Infrastructure.Persistence;
 
-public sealed class WheelInspectDbContext : DbContext, IUnitOfWork
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using WheelInspect.Infrastructure.Authentication;
+
+public sealed class WheelInspectDbContext
+    : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>,
+      IUnitOfWork
 {
     public WheelInspectDbContext(
         DbContextOptions<WheelInspectDbContext> options)
@@ -15,6 +21,7 @@ public sealed class WheelInspectDbContext : DbContext, IUnitOfWork
     public DbSet<Vehicle> Vehicles => Set<Vehicle>();
     public DbSet<Wheel> Wheels => Set<Wheel>();
     public DbSet<Inspection> Inspections => Set<Inspection>();
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
