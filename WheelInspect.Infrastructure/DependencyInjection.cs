@@ -24,6 +24,7 @@ public static class DependencyInjection
     provider.GetRequiredService<WheelInspectDbContext>());
 
         services.AddScoped<ICustomerRepository, CustomerRepository>();
+        services.AddScoped<IVehicleRepository, VehicleRepository>();
 
         return services;
     }
