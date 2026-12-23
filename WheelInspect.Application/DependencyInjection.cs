@@ -1,6 +1,10 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using WheelInspect.Application.Features.Auth.Commands;
+using WheelInspect.Application.Features.Auth.Queries;
 using WheelInspect.Application.Features.Customers.Commands;
 using WheelInspect.Application.Features.Customers.Queries;
+using WheelInspect.Application.Features.Staff.Commands;
+using WheelInspect.Application.Features.Staff.Queries;
 using WheelInspect.Application.Features.Vehicles.Commands;
 using WheelInspect.Application.Features.Vehicles.Queries;
 using WheelInspect.Application.Features.Wheels.Commands;
@@ -22,7 +26,18 @@ public static class DependencyInjection
         services.AddScoped<UpdateWheelCommandHandler>();
         services.AddScoped<GetWheelByIdQueryHandler>();
         services.AddScoped<GetWheelsByVehicleQueryHandler>();
-
+        services.AddScoped<LoginCommandHandler>();
+        services.AddScoped<RefreshTokenCommandHandler>();
+        services.AddScoped<LogoutCommandHandler>();
+        services.AddScoped<CreateStaffCommandHandler>();
+        services.AddScoped<DeactivateStaffCommandHandler>();
+        services.AddScoped<GetStaffByIdQueryHandler>();
+        services.AddScoped<GetStaffQueryHandler>();
+        services.AddScoped<ChangePasswordCommandHandler>();
+        services.AddScoped<GetCurrentUserQueryHandler>();
+        services.AddScoped<UpdateStaffCommandHandler>();
+        services.AddScoped<ActivateStaffCommandHandler>();
+        services.AddScoped<ResetStaffPasswordCommandHandler>();
         return services;
     }
 }

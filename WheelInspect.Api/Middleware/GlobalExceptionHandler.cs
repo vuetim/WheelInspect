@@ -21,9 +21,11 @@ public sealed class GlobalExceptionHandler : IExceptionHandler
     {
         var statusCode = exception switch
         {
+            StaffValidationException => StatusCodes.Status400BadRequest,
             DomainException => StatusCodes.Status400BadRequest,
             NotFoundException => StatusCodes.Status404NotFound,
             _ => StatusCodes.Status500InternalServerError
+
         };
 
         if (statusCode == StatusCodes.Status500InternalServerError)

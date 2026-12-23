@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using WheelInspect.Application.Constants;
 using WheelInspect.Application.DTOs.Vehicles;
 using WheelInspect.Application.Features.Vehicles.Commands;
 using WheelInspect.Application.Features.Vehicles.Queries;
@@ -7,6 +9,8 @@ namespace WheelInspect.Api.Controllers;
 
 [ApiController]
 [Route("api/vehicles")]
+[Authorize(Policy = Permissions.ViewRecords)]
+
 public sealed class VehiclesController : ControllerBase
 {
     private readonly CreateVehicleCommandHandler _createHandler;
@@ -27,6 +31,7 @@ public sealed class VehiclesController : ControllerBase
     [ProducesResponseType(typeof(VehicleDto), 201)]
     [ProducesResponseType(typeof(ProblemDetails), 400)]
     [ProducesResponseType(typeof(ProblemDetails), 404)]
+    [Authorize(Policy = Permissions.ManageRecords)]
     public async Task<ActionResult<VehicleDto>> Create(
         CreateVehicleRequest request,
         CancellationToken cancellationToken)
