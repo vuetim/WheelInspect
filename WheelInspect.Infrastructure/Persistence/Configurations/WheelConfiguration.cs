@@ -21,5 +21,17 @@ public sealed class WheelConfiguration
             .WithMany()
             .HasForeignKey(x => x.VehicleId)
             .OnDelete(DeleteBehavior.Restrict);
+        builder.Property(x => x.SerialNumber).HasMaxLength(100);
+        builder.Property(x => x.TireBrand).HasMaxLength(100);
+        builder.Property(x => x.TireModel).HasMaxLength(100);
+        builder.Property(x => x.LoadIndex).HasMaxLength(15);
+        builder.Property(x => x.SpeedRating).HasMaxLength(5);
+        builder.Property(x => x.DotCode).HasMaxLength(40);
+        builder.Property(x => x.StorageLocation).HasMaxLength(100);
+
+        builder.Property(x => x.RimDiameterInches)
+            .HasPrecision(3, 1);
+
+        builder.HasIndex(x => x.Reference);
     }
 }
