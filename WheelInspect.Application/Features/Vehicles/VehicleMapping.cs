@@ -8,11 +8,14 @@ internal static class VehicleMapping
     public static VehicleDto ToDto(this Vehicle vehicle)
     {
         return new VehicleDto(
-            vehicle.Id,
-            vehicle.CustomerId,
-            vehicle.Brand,
-            vehicle.Model,
-            vehicle.RegistrationNumber,
-            vehicle.Vin);
+      vehicle.Id,
+      vehicle.CustomerId,
+      vehicle.Brand,
+      vehicle.Model,
+      vehicle.RegistrationNumber,
+      vehicle.Vin,
+      vehicle.ManufactureYear,
+      vehicle.MileageKm,
+      vehicle.RegistrationCountryCode);
     }
 }

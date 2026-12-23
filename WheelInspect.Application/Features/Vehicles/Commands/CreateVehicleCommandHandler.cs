@@ -31,11 +31,14 @@ public sealed class CreateVehicleCommandHandler
             ?? throw new NotFoundException("Customer not found.");
 
         var vehicle = new Vehicle(
-            customer.Id,
-            request.Brand,
-            request.Model,
-            request.RegistrationNumber,
-            request.Vin);
+     customer.Id,
+     request.Brand,
+     request.Model,
+     request.RegistrationNumber,
+     request.Vin,
+     request.ManufactureYear,
+     request.MileageKm,
+     request.RegistrationCountryCode);
 
         _vehicleRepository.Add(vehicle);
 

@@ -6,5 +6,8 @@ public sealed record VehicleDto(
     string Brand,
     string Model,
     string RegistrationNumber,
-    string? Vin
+    string? Vin,
+    int? ManufactureYear,
+    int? MileageKm,
+    string? RegistrationCountryCode
 );

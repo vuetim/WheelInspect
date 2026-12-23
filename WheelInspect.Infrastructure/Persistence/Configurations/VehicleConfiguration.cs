@@ -34,5 +34,7 @@ public sealed class VehicleConfiguration
             .WithMany()
             .HasForeignKey(x => x.CustomerId)
             .OnDelete(DeleteBehavior.Restrict);
+        builder.Property(x => x.RegistrationCountryCode)
+    .HasMaxLength(2);
     }
 }

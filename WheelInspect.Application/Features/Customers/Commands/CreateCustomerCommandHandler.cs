@@ -22,10 +22,17 @@ public sealed class CreateCustomerCommandHandler
         CancellationToken cancellationToken)
     {
         var customer = new Customer(
-            request.FirstName,
-            request.LastName,
-            request.Email,
-            request.PhoneNumber);
+    request.FirstName,
+    request.LastName,
+    request.Email,
+    request.PhoneNumber,
+    request.Type,
+    request.CompanyName,
+    request.TaxNumber,
+    request.AddressLine,
+    request.City,
+    request.PostalCode,
+    request.CountryCode);
 
         _repository.Add(customer);
 
