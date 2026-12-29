@@ -4,6 +4,8 @@ using WheelInspect.Application.Features.Auth.Commands;
 using WheelInspect.Application.Features.Auth.Queries;
 using WheelInspect.Application.Features.Customers.Commands;
 using WheelInspect.Application.Features.Customers.Queries;
+using WheelInspect.Application.Features.Inspections.Commands;
+using WheelInspect.Application.Features.Inspections.Queries;
 using WheelInspect.Application.Features.Staff.Commands;
 using WheelInspect.Application.Features.Staff.Queries;
 using WheelInspect.Application.Features.Vehicles.Commands;
@@ -24,6 +26,7 @@ public static class DependencyInjection
         services.AddScoped<GetVehicleByIdQueryHandler>();
         services.AddScoped<GetVehiclesByCustomerQueryHandler>();
         services.AddScoped<CreateWheelCommandHandler>();
+
         services.AddScoped<UpdateWheelCommandHandler>();
         services.AddScoped<GetWheelByIdQueryHandler>();
         services.AddScoped<GetWheelsByVehicleQueryHandler>();
@@ -40,6 +43,9 @@ public static class DependencyInjection
         services.AddScoped<ActivateStaffCommandHandler>();
         services.AddScoped<ResetStaffPasswordCommandHandler>();
         services.AddScoped<GetAuditLogsQueryHandler>();
+        services.AddScoped<CreateInspectionCommandHandler>();
+        services.AddScoped<GetInspectionByIdQueryHandler>();
+        services.AddScoped<ConfirmInspectionCommandHandler>();
         return services;
     }
 }

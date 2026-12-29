@@ -12,6 +12,8 @@ public sealed class Inspection : Entity
     public string? Notes { get; private set; }
     public DateTimeOffset? AnalyzedAt { get; private set; }
     public DateTimeOffset? ReviewedAt { get; private set; }
+    public Guid? ReviewedByUserId { get; private set; }
+    public InspectionOutcome? Outcome { get; private set; }
 
     private Inspection()
     {
@@ -37,13 +39,26 @@ public sealed class Inspection : Entity
         MarkAsUpdated();
     }
 
-    public void Confirm(string? notes)
+    public void Confirm(Guid reviewerId, InspectionOutcome outcome, string? notes)
     {
         EnsureReviewable();
 
+        if (reviewerId == Guid.Empty)
+            throw new DomainException("Reviewer is required.");
+
+        if (!Enum.IsDefined(outcome))
+            throw new DomainException("Choose a valid inspection outcome.");
+
+        var trimmedNotes = notes?.Trim();
+
+        if (trimmedNotes is { Length: > 2000 })
+            throw new DomainException("Notes cannot exceed 2000 characters.");
+
         Status = InspectionStatus.Confirmed;
-        Notes = notes?.Trim();
+        Outcome = outcome;
+        ReviewedByUserId = reviewerId;
         ReviewedAt = DateTimeOffset.UtcNow;
+        Notes = string.IsNullOrEmpty(trimmedNotes) ? null : trimmedNotes;
 
         MarkAsUpdated();
     }
@@ -64,11 +79,9 @@ public sealed class Inspection : Entity
 
     private void EnsureReviewable()
     {
-        if (Status is not (InspectionStatus.Pending
-            or InspectionStatus.Analyzed))
+        if (Status is not (InspectionStatus.Pending or InspectionStatus.Analyzed))
         {
-            throw new DomainException(
-                "Inspection has already been reviewed.");
+            throw new DomainException("Inspection has already been reviewed.");
         }
     }
 }
