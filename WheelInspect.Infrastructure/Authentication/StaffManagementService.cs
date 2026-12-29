@@ -10,7 +10,8 @@ namespace WheelInspect.Infrastructure.Authentication;
 
 public sealed class StaffManagementService(
     UserManager<ApplicationUser> userManager,
-    WheelInspectDbContext context)
+    WheelInspectDbContext context,
+    ICurrentUser currentUser)
     : IStaffManagementService
 {
     public async Task<StaffDto> CreateAsync(
@@ -23,12 +24,14 @@ public sealed class StaffManagementService(
                 "Invalid staff role.");
         }
 
+
         if (string.IsNullOrWhiteSpace(request.FirstName) ||
             string.IsNullOrWhiteSpace(request.LastName))
         {
             throw new StaffValidationException(
                 "First name and last name are required.");
         }
+
 
         var email = request.Email.Trim();
 
@@ -64,11 +67,14 @@ public sealed class StaffManagementService(
 
         var staff = await GetByIdAsync(
             user.Id, cancellationToken);
+        await SaveStaffAuditAsync(
+    user.Id, "Created", cancellationToken, $"Role: {request.Role}");
 
         await transaction.CommitAsync(cancellationToken);
 
         return staff;
     }
+
 
     public async Task<StaffDto> GetByIdAsync(
      Guid id,
@@ -125,7 +131,7 @@ public sealed class StaffManagementService(
         EnsureSuccess(await userManager.UpdateAsync(user));
 
         await RevokeSessionsAsync(user, cancellationToken);
-
+        await SaveStaffAuditAsync(user.Id, "Deactivated", cancellationToken);
         await transaction.CommitAsync(cancellationToken);
     }
 
@@ -176,6 +182,7 @@ public sealed class StaffManagementService(
             rolesByUser[user.Id].ToList(),
             user.MustChangePassword
         )).ToList();
+
     }
 
     private static void EnsureSuccess(IdentityResult result)
@@ -249,6 +256,15 @@ public sealed class StaffManagementService(
 
         await RevokeSessionsAsync(user, cancellationToken);
 
+        var roleChanged = currentRoles.Count != 1 ||
+            !currentRoles.Contains(request.Role);
+
+        var details = roleChanged
+            ? $"Previous roles: {string.Join(", ", currentRoles)}. New role: {request.Role}."
+            : null;
+
+        await SaveStaffAuditAsync(user.Id, "Updated", cancellationToken, details);
+
         var staff = await GetByIdAsync(id, cancellationToken);
 
         await transaction.CommitAsync(cancellationToken);
@@ -272,6 +288,8 @@ public sealed class StaffManagementService(
             EnsureSuccess(await userManager.UpdateAsync(user));
 
             await RevokeSessionsAsync(user, cancellationToken);
+            await SaveStaffAuditAsync(user.Id, "Activated", cancellationToken);
+
         }
 
         await transaction.CommitAsync(cancellationToken);
@@ -301,7 +319,7 @@ public sealed class StaffManagementService(
                 request.TemporaryPassword));
 
         await RevokeSessionsAsync(user, cancellationToken);
-
+        await SaveStaffAuditAsync(user.Id, "Password Reset", cancellationToken);
         await transaction.CommitAsync(cancellationToken);
     }
 
@@ -334,5 +352,17 @@ public sealed class StaffManagementService(
                     x => x.RevokedAt,
                     (DateTimeOffset?)now),
                 cancellationToken);
+
+    }
+    private async Task SaveStaffAuditAsync(
+    Guid staffId,
+    string action,
+    CancellationToken cancellationToken,
+    string? details = null)
+    {
+        context.AuditLogs.Add(
+            new AuditLog(currentUser.UserId, "Staff", staffId, action, details));
+
+        await context.SaveChangesAsync(cancellationToken);
     }
 }

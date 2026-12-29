@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using WheelInspect.Application.Features.AuditLogs.Queries;
 using WheelInspect.Application.Features.Auth.Commands;
 using WheelInspect.Application.Features.Auth.Queries;
 using WheelInspect.Application.Features.Customers.Commands;
@@ -38,6 +39,7 @@ public static class DependencyInjection
         services.AddScoped<UpdateStaffCommandHandler>();
         services.AddScoped<ActivateStaffCommandHandler>();
         services.AddScoped<ResetStaffPasswordCommandHandler>();
+        services.AddScoped<GetAuditLogsQueryHandler>();
         return services;
     }
 }

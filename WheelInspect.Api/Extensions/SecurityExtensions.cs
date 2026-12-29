@@ -152,6 +152,10 @@ public static class SecurityExtensions
             options.AddPolicy(Permissions.ViewReports, policy =>
                 policy.RequireRole(Roles.Admin, Roles.Manager)
                     .RequireClaim("pwd_change", "false"));
+            options.AddPolicy(Permissions.ViewAuditLogs, policy =>
+                policy.RequireAuthenticatedUser()
+        .RequireRole(Roles.Admin)
+        .RequireClaim("pwd_change", "false"));
         });
 
         services.AddRateLimiter(options =>

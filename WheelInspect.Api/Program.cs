@@ -1,6 +1,8 @@
 using WheelInspect.Api.Extensions;
 using WheelInspect.Api.Middleware;
+using WheelInspect.Api.Services;
 using WheelInspect.Application;
+using WheelInspect.Application.Interfaces;
 using WheelInspect.Infrastructure;
 using WheelInspect.Infrastructure.Authentication;
 
@@ -14,6 +16,9 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddWheelInspectSecurity(builder.Configuration);
 builder.Services.AddWheelInspectOpenApi();
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUser, HttpCurrentUser>();
 
 var app = builder.Build();
 
