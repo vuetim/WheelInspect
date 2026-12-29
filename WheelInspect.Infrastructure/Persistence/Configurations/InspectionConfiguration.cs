@@ -25,5 +25,14 @@ public sealed class InspectionConfiguration
             .WithMany()
             .HasForeignKey(x => x.WheelId)
             .OnDelete(DeleteBehavior.Restrict);
+        builder.Property(x => x.Status)
+    .HasConversion<string>()
+    .HasMaxLength(30)
+    .IsRequired()
+    .IsConcurrencyToken();
+
+        builder.Property(x => x.Outcome)
+            .HasConversion<string>()
+            .HasMaxLength(40);
     }
 }
