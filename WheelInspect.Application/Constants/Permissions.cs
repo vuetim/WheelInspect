@@ -9,4 +9,5 @@ public static class Permissions
     public const string ManageInventory = "ManageInventory";
     public const string ViewReports = "ViewReports";
     public const string AccountAccess = "AccountAccess";
+    public const string ViewAuditLogs = "ViewAuditLogs";
 }

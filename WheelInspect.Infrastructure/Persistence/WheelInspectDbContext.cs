@@ -22,12 +22,15 @@ public sealed class WheelInspectDbContext
     public DbSet<Wheel> Wheels => Set<Wheel>();
     public DbSet<Inspection> Inspections => Set<Inspection>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
-
+    public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
         modelBuilder.ApplyConfigurationsFromAssembly(
             typeof(WheelInspectDbContext).Assembly);
+
+        modelBuilder.Entity<AuditLog>()
+    .HasIndex(x => new { x.EntityType, x.EntityId, x.OccurredAtUtc });
     }
 }

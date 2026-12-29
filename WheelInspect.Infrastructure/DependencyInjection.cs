@@ -28,7 +28,7 @@ public static class DependencyInjection
         services.AddScoped<ICustomerRepository, CustomerRepository>();
         services.AddScoped<IVehicleRepository, VehicleRepository>();
         services.AddScoped<IWheelRepository, WheelRepository>();
-
+        services.AddScoped<IAuditLogReader, AuditLogReader>();
 
         //auth
         services.AddIdentityCore<ApplicationUser>(options =>
